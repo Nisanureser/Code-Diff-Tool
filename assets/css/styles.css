@@ -1,0 +1,69 @@
+/* App styles for compare.html (IDE-like view) */
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+    color: #222;
+}
+
+h2 { text-align: center; }
+
+.container { display: flex; gap: 20px; margin-bottom: 12px; }
+
+textarea {
+    width: 100%;
+    height: 180px;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    color: #111;
+}
+
+button {
+    display: block;
+    margin: 8px auto;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button:hover { background: #0056b3; }
+
+#output { margin-top: 20px; }
+
+/* DIFF / summary styles */
+.diff-summary { margin-top: 12px; }
+.diff-entry { background: #fff6f6; border-left: 4px solid #ff4d4d; padding: 8px; margin-bottom: 8px; border-radius: 4px; font-family: monospace; }
+.diff-entry .meta { font-weight: bold; margin-bottom: 6px; }
+.diff-line { padding: 6px; white-space: pre-wrap; }
+.diff-line.removed { background: #ffecec; }
+.diff-line.added { background: #ffecec; }
+
+/* IDE-like editors */
+.editor-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.editor { background: #1e1e1e; color: #e6e6e6; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-family: monospace; font-size: 13px; border: 1px solid rgba(0,0,0,0.12); }
+.editor .header { padding: 8px 12px; background: linear-gradient(180deg,#2a2a2a,#242424); border-bottom: 1px solid rgba(255,255,255,0.03); font-weight: bold; color: #fff; }
+.editor .body { display: flex; height: 300px; }
+.gutter { width: 56px; background: #151515; color: rgba(255,255,255,0.55); padding: 8px 6px; text-align: right; overflow: auto; box-sizing: border-box; border-right: 1px solid rgba(255,255,255,0.03); font-size: 12px; line-height: 20px; }
+.code-panel { flex: 1; padding: 8px 12px; overflow: auto; white-space: pre; line-height: 20px; font-size: 13px; }
+.code-panel[contenteditable="true"] { outline: none; caret-color: #ffdede; }
+.code-panel[contenteditable="true"]:focus { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04); }
+.gutter-line { padding: 0 4px; height: 20px; }
+.line { display: block; padding: 0 2px; min-height: 20px; }
+.line.diff { background: #3b1b1b; color: #ffdede; }
+.line.empty { color: rgba(255,255,255,0.25); }
+.gutter, .code-panel { scroll-behavior: smooth; }
+
+/* small screen adjustments */
+@media (max-width: 800px) {
+    .editor-container { grid-template-columns: 1fr; }
+    .editor .body { height: 220px; }
+}
